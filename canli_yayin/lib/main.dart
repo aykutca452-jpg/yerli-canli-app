@@ -2195,27 +2195,29 @@ class _SesliOdaEkraniState extends State<SesliOdaEkrani> {
   }
 
   Future<void> _koltugaOtur(int no) async {
-    await [Permission.microphone].request();
-    if (koltukNo != null) {
-      await http.delete(Uri.parse("$dbUrl/sesli_koltuklar/${widget.odaAdi}/k$koltukNo.json"));
-    await _engine.setClientRole(role: ClientRoleType.clientRoleBroadcaster);
-    await _engine.enableLocalAudio(true);
-    await _engine.muteLocalAudioStream(false);
-    await _engine.setEnableSpeakerphone(true);
-    await _engine.adjustRecordingSignalVolume(150);
-    await _engine.adjustPlaybackSignalVolume(150);
+    final mevcut = koltuklar["k$no"];
+    if (mevcut != null && mevcut["ad"] == widget.kullanici) {
+      await http.delete(Uri.parse("$dbUrl/sesli_odalar/${widget.odaAdi}/koltuklar/k$no.json"));
+      if (mounted) setState(() => koltuklar.remove("k$no"));
+      return;
     }
-    String benimAvatar = "";
-    try {
-      final rProf = await http.get(Uri.parse("$dbUrl/kullanicilar/${widget.kullanici}/avatarUrl.json"));
-      if (rProf.statusCode == 200 && rProf.body != "null") {
-        benimAvatar = jsonDecode(rProf.body).toString();
+    if (mevcut == null) {
+      final uRes = await http.get(Uri.parse("$dbUrl/kullanicilar/${widget.kullanici}.json"));
+      String av = "";
+      if (uRes.statusCode == 200 && uRes.body != "null") {
+        av = (jsonDecode(uRes.body)["avatarUrl"] ?? "").toString();
       }
-    } catch (_) {}
-    await http.put(Uri.parse("$dbUrl/sesli_koltuklar/${widget.odaAdi}/k$no.json"), body: jsonEncode({"avatarUrl": benimAvatar, "ad": widget.kullanici, "mic": true}));
-    await _engine.setClientRole(role: ClientRoleType.clientRoleBroadcaster);
-    await _engine.muteLocalAudioStream(false);
-    setState(() { koltukNo = no; micAcik = true; });
+      final yeniKisi = {"ad": widget.kullanici, "avatarUrl": av};
+      await http.put(
+        Uri.parse("$dbUrl/sesli_odalar/${widget.odaAdi}/koltuklar/k$no.json"),
+        body: jsonEncode(yeniKisi),
+      );
+      if (mounted) setState(() => koltuklar["k$no"] = yeniKisi);
+      try {
+        await _engine.setClientRole(role: ClientRoleType.clientRoleBroadcaster);
+        await _engine.enableLocalAudio(true);
+      } catch (_) {}
+    }
   }
 
   Future<void> _koltuktanKalk() async {

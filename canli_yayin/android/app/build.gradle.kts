@@ -12,7 +12,7 @@ android {
     }
 
     namespace = "com.example.canli_yayin"
-    compileSdk = 37
+    compileSdk = 35
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

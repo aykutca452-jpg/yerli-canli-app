@@ -18,7 +18,7 @@ jobs:
       - run: |
           cd canli_yayin
           flutter pub get
-          find "${PUB_CACHE:-$HOME/.pub-cache}" /opt -name "build.gradle*" 2>/dev/null -exec sed -i 's/compileSdkVersion 31/compileSdkVersion 36/g; s/compileSdk = 31/compileSdk = 36/g' {} +
+          find / -name "build.gradle*" 2>/dev/null | grep "pub-cache" | xargs -r sed -i -E 's/(compileSdkVersion|compileSdk)[ =]+[0-9]+/compileSdkVersion 36/g'
           flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:

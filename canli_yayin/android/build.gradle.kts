@@ -32,29 +32,3 @@ evaluationDependsOn(":app")
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
-
-gradle.projectsEvaluated {
-    subprojects {
-        if (project.hasProperty("android")) {
-            extensions.configure<com.android.build.gradle.BaseExtension>("android") {
-                compileSdkVersion(36)
-            }
-        }
-    }
-}
-
-subprojects {
-    afterEvaluate {
-        extensions.findByName("android")?.let {
-            (it as com.android.build.api.dsl.CommonExtension<*, *, *, *, *, *>).compileSdk = 36
-        }
-    }
-}
-
-subprojects {
-    plugins.withType<com.android.build.gradle.api.AndroidBasePlugin> {
-        extensions.configure<com.android.build.gradle.BaseExtension> {
-            compileSdkVersion(36)
-        }
-    }
-}

@@ -2423,7 +2423,7 @@ class _SesliOdaEkraniState extends State<SesliOdaEkrani> {
                             backgroundColor: dolu ? Colors.deepPurple : Colors.white10,
                             backgroundImage: avatar.startsWith("http") ? NetworkImage(avatar) : null,
                             child: !avatar.startsWith("http")
-                                ? Icon(dolu ? Icons.mic : Icons.add, color: dolu ? Colors.white : Colors.orange, size: 24)
+                                ? Icon(dolu ? Icons.mic : Icons.mic, color: Colors.amber, color: dolu ? Colors.white : Colors.orange, size: 24)
                                 : null,
                           ),
                           if (dolu && avatar.startsWith("http"))

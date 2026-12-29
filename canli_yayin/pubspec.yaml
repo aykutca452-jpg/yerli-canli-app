@@ -44,7 +44,7 @@ dependencies:
   file_picker: ^13.6.3
 dev_dependencies:
   flutter_test:
-    sdk: '>=3.5.0 <4.0.0'
+    sdk: flutter
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

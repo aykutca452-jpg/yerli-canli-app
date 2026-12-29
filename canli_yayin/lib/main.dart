@@ -2094,6 +2094,19 @@ class _SesliOdaEkraniState extends State<SesliOdaEkrani> {
     await _engine.setClientRole(role: ClientRoleType.clientRoleBroadcaster);
     await _engine.enableAudio();
     await _engine.setEnableSpeakerphone(true);
+      if (widget.kurucuMu) {
+        final uRes = await http.get(Uri.parse("$dbUrl/kullanicilar/${widget.kullanici}.json"));
+        String av = "";
+        if (uRes.statusCode == 200 && uRes.body != "null") {
+          av = (jsonDecode(uRes.body)["avatarUrl"] ?? "").toString();
+        }
+        final k1Data = {"ad": widget.kullanici, "avatarUrl": av};
+        await http.put(
+          Uri.parse("$dbUrl/sesli_odalar/${widget.odaAdi}/koltuklar/k1.json"),
+          body: jsonEncode(k1Data),
+        );
+        if (mounted) setState(() => koltuklar["k1"] = k1Data);
+      }
     await _engine.joinChannel(
       token: tok,
       channelId: widget.odaAdi,

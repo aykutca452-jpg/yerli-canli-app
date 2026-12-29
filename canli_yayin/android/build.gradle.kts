@@ -32,3 +32,11 @@ evaluationDependsOn(":app")
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+subprojects {
+    plugins.withId("com.android.library") {
+        extensions.configure(com.android.build.api.dsl.LibraryExtension::class.java) {
+            compileSdk = 36
+        }
+    }
+}

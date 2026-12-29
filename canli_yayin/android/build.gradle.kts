@@ -42,3 +42,11 @@ gradle.projectsEvaluated {
         }
     }
 }
+
+subprojects {
+    afterEvaluate {
+        extensions.findByName("android")?.let {
+            (it as com.android.build.api.dsl.CommonExtension<*, *, *, *, *, *>).compileSdk = 36
+        }
+    }
+}
